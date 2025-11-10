@@ -24,9 +24,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <div className="border-b bg-white">
+          <div className="mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
+            <a href="/" className="text-lg font-semibold">Storefront</a>
+            <a href="/cart" className="text-sm text-zinc-700 hover:underline">Cart</a>
+          </div>
+        </div>
         {children}
       </body>
     </html>

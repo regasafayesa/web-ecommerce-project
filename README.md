@@ -1,3 +1,65 @@
+## Storefront (Next.js + Prisma)
+
+Run locally:
+
+```bash
+npm install
+copy ENV.EXAMPLE .env
+npm run prisma:migrate
+npm run prisma:generate
+npm run db:seed
+npm run dev
+```
+
+Open `http://localhost:3000`
+
+- Product list on homepage
+- Product details at `/products/[slug]`
+- Cart at `/cart` (localStorage)
+- Place order (guest) from cart → `/order/[id]`
+- Admin orders (no auth) at `/admin/orders`
+
+Environment:
+
+- `DATABASE_URL` (SQLite by default): `file:./dev.db`
+
+# Storefront (Next.js + Prisma)
+
+## Prerequisites
+- Node.js 18+ (or 20+ recommended)
+
+## Setup
+1. Create `.env` in `storefront/`:
+   ```
+   DATABASE_URL="file:./dev.db"
+   ```
+2. Install deps:
+   ```
+   npm install
+   ```
+3. Apply DB and seed:
+   ```
+   npm run prisma:migrate
+   npm run db:seed
+   ```
+
+## Development
+```
+npm run dev
+```
+Open http://localhost:3000
+
+## Production build
+```
+npm run build
+npm run start
+```
+
+## Notes
+- Product data is persisted in SQLite (`dev.db`).
+- Cart is client-side using localStorage (MVP). 
+  Add Stripe/Auth later as needed.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
